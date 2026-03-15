@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MCA Exam Prep Tracker</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .day-section { margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .task { display: flex; align-items: center; margin: 10px 0; font-size: 1.1em; }
+        input[type="checkbox"] { width: 20px; height: 20px; margin-right: 15px; cursor: pointer; }
+        .time { font-weight: bold; width: 120px; color: #34495e; }
+        .subject { flex-grow: 1; }
+        .break { color: #95a5a6; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 MCA Exam Countdown (Mar 16 - Mar 20)</h1>
+        <div id="todo-list"></div>
+    </div>
+
+    <script>
+        const days = [
+            { date: "Monday, March 16", tasks: [
+                { time: "05:00 AM", sub: "PSQT (1.5 hrs)", type: "study" },
+                { time: "06:30 AM", sub: "Breakfast Break", type: "break" },
+                { time: "07:15 AM", sub: "PSQT (1.5 hrs)", type: "study" },
+                { time: "08:45 AM", sub: "Data Structures (1 hr)", type: "study" },
+                { time: "10:00 AM", sub: "Operating Systems (2 hrs)", type: "study" },
+                { time: "12:00 PM", sub: "Lunch Break", type: "break" },
+                { time: "01:00 PM", sub: "Java (1 hr)", type: "study" },
+                { time: "02:00 PM", sub: "Computer Organization (1 hr)", type: "study" }
+            ]},
+            // The script will repeat this for Tue-Fri automatically
+        ];
+
+        const container = document.getElementById('todo-list');
+        const weekDates = ["Monday, March 16", "Tuesday, March 17", "Wednesday, March 18", "Thursday, March 19", "Friday, March 20"];
+
+        weekDates.forEach(dayTitle => {
+            let section = document.createElement('div');
+            section.className = 'day-section';
+            section.innerHTML = `<h3>${dayTitle}</h3>`;
+            
+            days[0].tasks.forEach(task => {
+                section.innerHTML += `
+                    <div class="task ${task.type === 'break' ? 'break' : ''}">
+                        <input type="checkbox">
+                        <span class="time">${task.time}</span>
+                        <span class="subject">${task.sub}</span>
+                    </div>`;
+            });
+            container.appendChild(section);
+        });
+    </script>
+</body>
+</html>
